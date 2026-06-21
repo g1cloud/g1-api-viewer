@@ -1,0 +1,155 @@
+/* =====================================================================
+   G1 Blue Tools — Design Tokens (colors_and_type.css 에서 이식)
+   ===================================================================== */
+:root {
+  /* Primitives */
+  --black: #000000;
+  --white: #ffffff;
+
+  /* Semantic — foreground */
+  --fg: var(--black);
+  --fg-muted: rgba(0, 0, 0, 0.6);
+  --fg-subtle: rgba(0, 0, 0, 0.4);
+  --fg-inverse: var(--white);
+
+  /* Semantic — background / border */
+  --bg: var(--white);
+  --bg-inverse: var(--black);
+  --border: var(--black);
+  --border-subtle: rgba(0, 0, 0, 0.12);
+
+  /* Blue palette */
+  --darkblue: #081852;
+  --darkblue-2: #0A1F6B;
+  --darkblue-3: #112B7A;
+  --blue: #2A5BC8;
+  --blue-2: #3B7BF0;
+  --blue-3: #4F95FF;
+
+  /* Type families */
+  --font-sans: 'Noto Sans', 'Noto Sans KR', 'Noto Sans JP', 'Inter', system-ui, helvetica, sans-serif;
+  --font-mono: 'JetBrains Mono', 'SF Mono', menlo, monospace;
+
+  /* Composite font shorthands */
+  --type-mono-label: 400 18px/1.30 var(--font-mono);
+  --type-mono-small: 400 12px/1.00 var(--font-mono);
+
+  /* Radii */
+  --radius-subtle: 6px;
+  --radius-card: 8px;
+  --radius-pill: 50px;
+
+  /* Shadows */
+  --shadow-float: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+/* =====================================================================
+   OpenAPI Viewer 테마 토큰 (디자인 themeVars 이식)
+   라이트 = :root / [data-theme="light"], 다크 = [data-theme="dark"],
+   auto = [data-theme="auto"] + prefers-color-scheme 미디어 쿼리
+   ===================================================================== */
+:root,
+:root[data-theme='light'] {
+  --ov-bg: #ffffff;
+  --ov-fg: #000000;
+  --ov-fg-muted: rgba(0, 0, 0, 0.6);
+  --ov-fg-subtle: rgba(0, 0, 0, 0.4);
+  --ov-hair: rgba(0, 0, 0, 0.07);
+  --ov-border-subtle: rgba(0, 0, 0, 0.12);
+  --ov-input-border: rgba(0, 0, 0, 0.18);
+  --ov-chip: rgba(0, 0, 0, 0.05);
+  --ov-row-hover: rgba(0, 0, 0, 0.04);
+  --ov-sel: rgba(42, 91, 200, 0.1);
+  --ov-accent: #2a5bc8;
+  --ov-code-bg: rgba(0, 0, 0, 0.025);
+  --ov-scroll: rgba(0, 0, 0, 0.16);
+  --ov-danger: #b91c1c;
+  --ov-danger-soft: rgba(185, 28, 28, 0.35);
+  --ov-success: #1f8a5b;
+  --ov-purple: #7c3aed;
+  --ov-purple-bg: rgba(124, 58, 237, 0.08);
+  --ov-purple-bd: rgba(124, 58, 237, 0.2);
+  --ov-amber: #b45309;
+  --ov-gray: #6b7280;
+  --ov-syn-key: #0a1f6b;
+}
+
+:root[data-theme='dark'] {
+  --ov-bg: #0d1117;
+  --ov-fg: #e6edf3;
+  --ov-fg-muted: rgba(230, 237, 243, 0.6);
+  --ov-fg-subtle: rgba(230, 237, 243, 0.4);
+  --ov-hair: rgba(255, 255, 255, 0.08);
+  --ov-border-subtle: rgba(255, 255, 255, 0.14);
+  --ov-input-border: rgba(255, 255, 255, 0.22);
+  --ov-chip: rgba(255, 255, 255, 0.09);
+  --ov-row-hover: rgba(255, 255, 255, 0.05);
+  --ov-sel: rgba(111, 168, 255, 0.2);
+  --ov-accent: #6fa8ff;
+  --ov-code-bg: rgba(255, 255, 255, 0.04);
+  --ov-scroll: rgba(255, 255, 255, 0.18);
+  --ov-danger: #ff7b7b;
+  --ov-danger-soft: rgba(255, 123, 123, 0.4);
+  --ov-success: #4fd0a0;
+  --ov-purple: #c0a0ff;
+  --ov-purple-bg: rgba(192, 160, 255, 0.14);
+  --ov-purple-bd: rgba(192, 160, 255, 0.32);
+  --ov-amber: #e6a24d;
+  --ov-gray: #9aa4b2;
+  --ov-syn-key: #9fc1ff;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root[data-theme='auto'] {
+    --ov-bg: #0d1117;
+    --ov-fg: #e6edf3;
+    --ov-fg-muted: rgba(230, 237, 243, 0.6);
+    --ov-fg-subtle: rgba(230, 237, 243, 0.4);
+    --ov-hair: rgba(255, 255, 255, 0.08);
+    --ov-border-subtle: rgba(255, 255, 255, 0.14);
+    --ov-input-border: rgba(255, 255, 255, 0.22);
+    --ov-chip: rgba(255, 255, 255, 0.09);
+    --ov-row-hover: rgba(255, 255, 255, 0.05);
+    --ov-sel: rgba(111, 168, 255, 0.2);
+    --ov-accent: #6fa8ff;
+    --ov-code-bg: rgba(255, 255, 255, 0.04);
+    --ov-scroll: rgba(255, 255, 255, 0.18);
+    --ov-danger: #ff7b7b;
+    --ov-danger-soft: rgba(255, 123, 123, 0.4);
+    --ov-success: #4fd0a0;
+    --ov-purple: #c0a0ff;
+    --ov-purple-bg: rgba(192, 160, 255, 0.14);
+    --ov-purple-bd: rgba(192, 160, 255, 0.32);
+    --ov-amber: #e6a24d;
+    --ov-gray: #9aa4b2;
+    --ov-syn-key: #9fc1ff;
+  }
+}
+
+/* =====================================================================
+   전역 리셋 / 스크롤바 / 애니메이션 (디자인 인라인 <style> 에서 이식)
+   ===================================================================== */
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; }
+#app { height: 100%; }
+
+html {
+  font-family: var(--font-sans);
+  font-feature-settings: "kern" 1;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  color: var(--ov-fg);
+  background: var(--ov-bg);
+}
+
+.ovs::-webkit-scrollbar { width: 11px; height: 11px; }
+.ovs::-webkit-scrollbar-thumb { background: var(--ov-scroll); border-radius: 8px; border: 3px solid var(--ov-bg); }
+.ovs::-webkit-scrollbar-thumb:hover { background: var(--ov-fg-subtle); }
+
+.ov-input::placeholder { color: var(--ov-fg-subtle); }
+.ov-input:hover { border-color: var(--ov-fg-subtle); }
+
+@keyframes ovSlideIn {
+  from { opacity: 0; transform: translateX(28px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
