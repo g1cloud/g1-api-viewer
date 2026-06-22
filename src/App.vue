@@ -1,9 +1,10 @@
 <script setup lang="ts">
-import { ref, reactive, computed, onMounted } from 'vue'
+import { ref, computed, onMounted } from 'vue'
 import type { OpEntry, Schema } from './types/openapi'
 import { parseSpec } from './lib/parseSpec'
 import { specParam, fetchSpecText, readFileText } from './lib/loadSpec'
 import { methodColor } from './lib/methodColor'
+import { useColumnWidths } from './lib/useColumnWidths'
 import FilterBar from './components/FilterBar.vue'
 import OpTable, { type ColWidths } from './components/OpTable.vue'
 import DetailPanel from './components/DetailPanel.vue'
@@ -35,7 +36,15 @@ const methods = ref<Set<string>>(new Set())
 const tagSel = ref<Set<string>>(new Set())
 
 const selectedOp = ref<OpEntry | null>(null)
-const colWidths = reactive<ColWidths>({ tag: 150, path: 430, method: 62, summary: 250, operationId: 270 })
+
+// spec별 칼럼 폭: ?spec= URL 값 우선, 없으면 title@version (loadSpec.ts / parseSpec)
+const specId = computed<string | null>(() => {
+  const p = specParam()
+  if (p) return p
+  if (!loaded.value) return null
+  return `${title.value}@${version.value}`
+})
+const { colWidths } = useColumnWidths(specId)
 
 void COLOR_METHODS
 
